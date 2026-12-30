@@ -1,14 +1,13 @@
-"""Khung giờ đông chuyến của ứng dụng gọi xe Be: cửa sổ trượt."""
+"""Khung giờ đông chuyến của ứng dụng gọi xe Be: cửa sổ trượt k giờ, mỗi bước thêm một giờ và bỏ một giờ."""
 
 
 def make_trips():
-    """Có sẵn. Số chuyến xe mỗi giờ từ giờ 0 đến giờ 23."""
-    return [40, 25, 15, 10, 20, 60, 180, 420, 510, 300, 220, 260,
-            340, 280, 210, 230, 310, 480, 510, 420, 300, 210, 130, 70]
+    """Có sẵn. Số chuyến xe mỗi giờ trong một ngày (phần tử đầu là giờ 0, phần tử cuối là giờ 23)."""
+    return [40, 25, 15, 10, 20, 60, 180, 420, 510, 300, 220, 260, 340, 280, 210, 230, 310, 480, 510, 420, 300, 210, 130, 70]
 
 
 def check_window(text, hours):
-    """Có sẵn. Kiểm tra số giờ của khung."""
+    """Có sẵn. Số giờ của khung là số nguyên từ 1 đến hours; trả int."""
     t = text.strip()
     if not t.isdigit() or not 1 <= int(t) <= hours:
         raise ValueError("Số giờ phải là số nguyên từ 1 đến %d" % hours)
@@ -16,7 +15,7 @@ def check_window(text, hours):
 
 
 def window_sums(trips, k):
-    """Trả tổng của mọi khung k giờ liên tiếp bằng kỹ thuật cửa sổ trượt."""
+    """Tổng số chuyến của mọi khung k giờ liên tiếp (phần tử s là khung bắt đầu ở giờ s), tính bằng cửa sổ trượt. k không hợp lệ trả list rỗng."""
     n = len(trips)
     if not isinstance(k, int) or k < 1 or k > n:
         return []
@@ -34,7 +33,7 @@ def window_sums(trips, k):
 
 
 def busiest(trips, k):
-    """Trả (giờ bắt đầu, tổng) của khung đông nhất; hòa thì chọn khung sớm nhất."""
+    """Khung k giờ đông nhất: trả (giờ bắt đầu, tổng số chuyến); nhiều khung bằng nhau thì chọn khung SỚM nhất. Không có khung nào trả None."""
     sums = window_sums(trips, k)
     if not sums:
         return None
@@ -49,7 +48,7 @@ def busiest(trips, k):
 
 
 def quietest(trips, k):
-    """Trả (giờ bắt đầu, tổng) của khung vắng nhất; hòa thì chọn khung sớm nhất."""
+    """Khung k giờ vắng nhất: trả (giờ bắt đầu, tổng số chuyến); bằng nhau thì chọn khung SỚM nhất. Không có khung nào trả None."""
     sums = window_sums(trips, k)
     if not sums:
         return None
@@ -64,8 +63,8 @@ def quietest(trips, k):
 
 
 def moving_average(trips, k):
-    """Trả trung bình trượt từng khung, làm tròn một chữ số thập phân."""
+    """Trung bình trượt k giờ: list số thực làm tròn 1 chữ số thập phân, mỗi phần tử ứng với một khung."""
     sums = window_sums(trips, k)
     if not sums:
         return []
-    return [round(total / k, 1) for total in sums]
+    return [round(total / k, 1) for total in sums
