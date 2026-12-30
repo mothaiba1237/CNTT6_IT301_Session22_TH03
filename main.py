@@ -1,11 +1,9 @@
-"""Chương trình menu dòng lệnh xem khung giờ đông chuyến của Be."""
-from chuyen_theo_gio import (
-    make_trips, check_window, busiest, quietest, moving_average
-)
+"""Chương trình menu dòng lệnh xem khung giờ đông chuyến của Be. Chạy: python main.py"""
+from chuyen_theo_gio import make_trips, check_window, busiest, quietest, moving_average
 
 
 def show_menu():
-    """In menu chính."""
+    """Có sẵn. In menu chính."""
     print()
     print("===== BE - KHUNG GIỜ ĐÔNG CHUYẾN =====")
     print("1. Xem số chuyến từng giờ")
@@ -16,12 +14,12 @@ def show_menu():
 
 
 def span(start, k):
-    """Đổi vị trí bắt đầu và độ dài thành chuỗi giờ."""
+    """Có sẵn. Khung bắt đầu ở giờ start, dài k giờ -> "17h-19h" (giờ đầu và giờ cuối của khung)."""
     return "%dh-%dh" % (start, start + k - 1)
 
 
 def main():
-    """Vòng lặp menu; mọi dữ liệu không hợp lệ đều được báo lỗi và cho nhập lại."""
+    """Vòng lặp menu: đọc lựa chọn 1-5; lỗi dữ liệu in "Lỗi: <thông báo>"."""
     trips = make_trips()
     hours = len(trips)
 
