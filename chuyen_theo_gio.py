@@ -67,4 +67,4 @@ def moving_average(trips, k):
     sums = window_sums(trips, k)
     if not sums:
         return []
-    return [round(total / k, 1) for total in sums
+    return [round(total / k, 1) for total in sums]
